@@ -92,6 +92,47 @@ function closeService(service) {
 const WEB3FORMS_KEY = 'da62465d-fb22-4e4a-b104-6ff8ac2f593d';
 
 const contactForm = document.getElementById('contact-form');
+/*
+  DE ONDE VÊM OS CLIENTES
+  Guarda a origem da primeira visita (Instagram, Google, WhatsApp, direto...) e junta-a
+  a cada pedido enviado pelo formulário, no campo "Origem" do email que recebes.
+  O link da bio do Instagram (…/Movedbyvisuals/insta) marca as visitas como "Instagram".
+*/
+function detectOrigin() {
+  const params = new URLSearchParams(location.search);
+  const utm = (params.get('utm_source') || params.get('ref') || '').toLowerCase();
+  const medium = (params.get('utm_medium') || '').toLowerCase();
+  const names = { instagram: 'Instagram', ig: 'Instagram', whatsapp: 'WhatsApp', linkedin: 'LinkedIn', facebook: 'Facebook', google: 'Google', tiktok: 'TikTok', email: 'Email' };
+  if (utm) return (names[utm] || utm) + (medium ? ` (${medium})` : '');
+  let host = '';
+  try { host = document.referrer ? new URL(document.referrer).hostname : ''; } catch (e) {}
+  if (!host || host === location.hostname) return 'Direto (link escrito, guardado ou partilhado sem origem)';
+  if (/instagram/.test(host)) return 'Instagram';
+  if (/google\./.test(host)) return 'Google';
+  if (/bing\.|duckduckgo|yahoo/.test(host)) return 'Pesquisa (' + host + ')';
+  if (/facebook|fb\./.test(host)) return 'Facebook';
+  if (/linkedin|lnkd/.test(host)) return 'LinkedIn';
+  if (/whatsapp|wa\.me/.test(host)) return 'WhatsApp';
+  if (/tiktok/.test(host)) return 'TikTok';
+  return host;
+}
+
+let visitOrigin = '';
+try {
+  const stored = JSON.parse(localStorage.getItem('mbv-origem') || 'null');
+  const now = detectOrigin();
+  const fresh = !/^Direto/.test(now);
+  // a primeira origem fica guardada 60 dias; uma nova origem com link marcado substitui-a
+  if (!stored || Date.now() - stored.t > 60 * 864e5 || (fresh && now !== stored.o)) {
+    localStorage.setItem('mbv-origem', JSON.stringify({ o: now, t: Date.now() }));
+    visitOrigin = now;
+  } else {
+    visitOrigin = stored.o;
+  }
+} catch (e) {
+  visitOrigin = detectOrigin();
+}
+
 const formMessage = document.querySelector('.form-message');
 
 if (contactForm && formMessage) {
@@ -133,6 +174,8 @@ if (contactForm && formMessage) {
           Prazo: label('timing'),
           Orçamento: label('budget') || '—',
           Mensagem: data.message,
+          Origem: visitOrigin || 'Desconhecida',
+          Língua: currentLang === 'en' ? 'Inglês' : 'Português',
         }),
       });
       const result = await response.json().catch(() => ({}));
@@ -327,3 +370,53 @@ window.addEventListener('resize', fitLead);
 document.addEventListener('languagechange', () => requestAnimationFrame(() => { fitLead(); placePortrait(); }));
 if (document.fonts) document.fonts.ready.then(() => { fitLead(); placePortrait(); });
 fitLead();
+
+/*
+  TÍTULO DO CONTACTO ("Let's create something meaningful together.")
+  As linhas ficam todas com o mesmo comprimento, em PT e em EN: as linhas mais curtas
+  recebem um espaçamento entre letras ligeiramente maior. Funciona também no telemóvel.
+*/
+function equalizeLines(el) {
+  if (!el) return;
+  const text = el.textContent.replace(/\s+/g, ' ').trim();
+  el.textContent = text; // volta ao texto normal antes de medir
+  if (window.innerWidth <= 840) return; // no telemóvel fica normal (linhas curtas ficariam com letras muito afastadas)
+
+  // descobre onde o browser parte as linhas
+  el.innerHTML = text.split(' ').map((w) => `<span class="eq-w">${w}</span>`).join(' ');
+  const lines = [];
+  let lastTop = null;
+  el.querySelectorAll('.eq-w').forEach((w) => {
+    const top = Math.round(w.getBoundingClientRect().top);
+    if (lastTop === null || Math.abs(top - lastTop) > 4) { lines.push([]); lastTop = top; }
+    lines[lines.length - 1].push(w.textContent);
+  });
+  if (lines.length < 2) { el.textContent = text; return; }
+
+  // cada linha num bloco, para medir e acertar
+  el.innerHTML = lines.map((l) => `<span class="eq-line">${l.join(' ')}</span>`).join(' ');
+  const spans = [...el.querySelectorAll('.eq-line')];
+  spans.forEach((s) => { s.style.display = 'block'; s.style.whiteSpace = 'nowrap'; });
+  const textWidth = (s) => { const r = document.createRange(); r.selectNodeContents(s); return r.getBoundingClientRect().width; };
+  const widths = spans.map(textWidth);
+  const target = Math.max(...widths);
+  const base = parseFloat(getComputedStyle(el).letterSpacing) || 0;
+  spans.forEach((s, i) => {
+    const chars = s.textContent.length;
+    const extra = (target - widths[i]) / (chars - 1);
+    const size = parseFloat(getComputedStyle(el).fontSize);
+    if (chars > 1 && extra > 0 && extra < size * 0.12) s.style.letterSpacing = `${base + extra}px`;
+  });
+  el.setAttribute('aria-label', text);
+}
+
+function equalizeTitles() {
+  document.querySelectorAll('.contact-card h2').forEach(equalizeLines);
+}
+
+let eqTimer = null;
+window.addEventListener('resize', () => { clearTimeout(eqTimer); eqTimer = setTimeout(equalizeTitles, 120); });
+window.addEventListener('load', equalizeTitles);
+document.addEventListener('languagechange', () => requestAnimationFrame(equalizeTitles));
+if (document.fonts) document.fonts.ready.then(equalizeTitles);
+equalizeTitles();

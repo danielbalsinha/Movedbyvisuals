@@ -1,21 +1,39 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-PT">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MovedByVisuals | Video &amp; Photography</title>
-  <meta name="description" content="MovedByVisuals is a video and photography studio based in Lisbon, creating films and images for brands, artists and events.">
+  <title>MovedByVisuals | Vídeo e Fotografia em Lisboa</title>
+  <meta name="description" content="MovedByVisuals é um estúdio de vídeo e fotografia em Lisboa: conteúdo para redes sociais, filmes de marca, fotografia, eventos e websites.">
   <link rel="icon" type="image/png" href="img/favicon.png">
+
+  <!-- pré-visualização quando o link é partilhado (WhatsApp, Instagram, LinkedIn...) -->
+  <link rel="canonical" href="https://www.movedbyvisuals.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MovedByVisuals">
+  <meta property="og:title" content="MovedByVisuals | Vídeo e Fotografia em Lisboa">
+  <meta property="og:description" content="Criamos histórias que movem pessoas. Vídeo, fotografia e conteúdo para redes sociais para marcas, artistas e eventos.">
+  <meta property="og:url" content="https://www.movedbyvisuals.com/">
+  <meta property="og:image" content="https://www.movedbyvisuals.com/img/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="pt_PT">
+  <meta property="og:locale:alternate" content="en_GB">
+  <meta name="twitter:card" content="summary_large_image">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="css/design.css?v=20261124b">
-  <link rel="stylesheet" href="css/style.css?v=20261124b">
+  <link rel="stylesheet" href="css/design.css?v=20261202">
+  <link rel="stylesheet" href="css/style.css?v=20261202">
   <!-- ?v=... nos ficheiros CSS/JS: quando mudares algum destes ficheiros, aumenta o número (ex: a data de hoje) para os browsers irem buscar a versão nova -->
   <!-- esconde o início até a animação de entrada arrancar (evita um "piscar") -->
   <script>
+    // o site abre sempre no início (o telemóvel às vezes reabria na última posição ou num link como #about)
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+    window.addEventListener('load', function () { window.scrollTo(0, 0); });
     document.documentElement.classList.add('intro', 'js');
     setTimeout(function () {
       document.documentElement.classList.remove('intro');
@@ -40,10 +58,10 @@
       <img src="img/logo-m.png" alt="MovedByVisuals">
     </a>
     <nav class="site-nav" aria-label="Main">
-      <a href="#work" data-i18n="nav.work">Work</a>
-      <a href="#services" data-i18n="nav.services">Services</a>
-      <a href="#about" data-i18n="nav.about">About</a>
-      <a href="#contact" data-i18n="nav.contact">Contact</a>
+      <a href="#work" data-i18n="nav.work">Trabalho</a>
+      <a href="#services" data-i18n="nav.services">Serviços</a>
+      <a href="#about" data-i18n="nav.about">Sobre</a>
+      <a href="#contact" data-i18n="nav.contact">Contacto</a>
       <!-- Botões de idioma -->
       <div class="lang-switch" role="group" aria-label="Language">
         <button type="button" data-lang="pt">PT</button>
@@ -61,12 +79,12 @@
       <!-- A tua foto no início (img/about-me.webp) -->
       <img class="hero-portrait" src="img/about-me.webp" alt="" aria-hidden="true">
       <div class="container">
-        <p class="eyebrow" data-i18n="hero.eyebrow">Visual storytelling • Portraits • Events</p>
-        <h1 data-i18n-html="hero.title">We create stories<br>that <em>move</em> people.</h1>
+        <p class="eyebrow" data-i18n="hero.eyebrow">Storytelling visual • Marcas • Eventos</p>
+        <h1 data-i18n-html="hero.title">Criamos histórias<br>que <em>movem</em> pessoas.</h1>
 
         <div class="hero-bottom">
-          <p class="lead" data-i18n="hero.lead">Films, photography and social content for brands, artists and events. Shot with intention, edited with care.</p>
-          <a class="button" href="#work" data-i18n="hero.cta">See our work</a>
+          <p class="lead" data-i18n="hero.lead">Vídeo, fotografia e conteúdo para redes sociais para marcas, artistas e eventos. Filmado com intenção, editado com cuidado.</p>
+          <a class="button" href="#work" data-i18n="hero.cta">Ver trabalho</a>
         </div>
       </div>
     </section>
@@ -96,21 +114,21 @@
     <section class="slideshow" id="work" aria-label="Photo gallery">
       <div class="slideshow-track">
         <div class="slideshow-group">
-          <img src="img/slideshow/01.webp" alt="Porsche wheel detail">
-          <img src="img/slideshow/02.webp" alt="Portrait of a woman against a stone wall">
-          <img src="img/slideshow/03.webp" alt="Black and white low-angle portrait with sneakers">
-          <img src="img/slideshow/11.webp" alt="Healthcare professionals at work">
-          <img src="img/slideshow/05.webp" alt="BMW parked among pine trees">
-          <img src="img/slideshow/12.webp?v=2" alt="Portrait of a woman leaning on a bar">
-          <img src="img/slideshow/04.webp" alt="Handmade macramé bag – product shoot">
-          <img src="img/slideshow/07.webp" alt="Formula Student race car">
-          <img src="img/slideshow/13.webp" alt="Carnival portrait">
+          <img src="img/slideshow/01.webp" alt="Detalhe da jante de um Porsche">
+          <img src="img/slideshow/02.webp" alt="Retrato de mulher junto a um muro de pedra">
+          <img src="img/slideshow/03.webp" alt="Retrato a preto e branco de baixo para cima, com sapatilhas">
+          <img src="img/slideshow/11.webp" alt="Profissionais de saúde a trabalhar">
+          <img src="img/slideshow/05.webp" alt="BMW estacionado entre pinheiros">
+          <img src="img/slideshow/12.webp?v=2" alt="Retrato de mulher apoiada numa barra">
+          <img src="img/slideshow/04.webp" alt="Mala de macramé feita à mão – fotografia de produto">
+          <img src="img/slideshow/07.webp" alt="Carro de competição da Formula Student">
+          <img src="img/slideshow/13.webp" alt="Retrato de Carnaval">
           <img src="img/slideshow/09.webp" alt="Volkswagen Golf GTI">
-          <img src="img/slideshow/06.webp" alt="Portrait at sunset by the river">
-          <img src="img/slideshow/14.webp" alt="Concert stage lights">
-          <img src="img/slideshow/08.webp" alt="DJ performing at an event">
-          <img src="img/slideshow/10.webp" alt="Beach portrait with macramé bag">
-          <img src="img/slideshow/15.webp" alt="Wedding rings detail">
+          <img src="img/slideshow/06.webp" alt="Retrato ao pôr do sol junto ao rio">
+          <img src="img/slideshow/14.webp" alt="Luzes de palco num concerto">
+          <img src="img/slideshow/08.webp" alt="DJ a atuar num evento">
+          <img src="img/slideshow/10.webp" alt="Retrato na praia com mala de macramé">
+          <img src="img/slideshow/15.webp" alt="Detalhe de alianças de casamento">
         </div>
         <div class="slideshow-group" aria-hidden="true">
           <img src="img/slideshow/01.webp" alt="">
@@ -137,8 +155,8 @@
       Para acrescentar um, copia um bloco inteiro e muda o número, o título e o texto.
     -->
     <section class="services container" id="services">
-      <p class="eyebrow" data-i18n="services.eyebrow">What we do</p>
-      <h2 data-i18n="services.title">Services</h2>
+      <p class="eyebrow" data-i18n="services.eyebrow">O que fazemos</p>
+      <h2 data-i18n="services.title">Serviços</h2>
 
       <div class="service-list">
 
@@ -146,37 +164,37 @@
         <details class="service service--featured">
           <summary>
             <span class="num">01</span>
-            <span class="service-titles"><span class="featured-label" data-i18n="s1.label">Monthly subscription</span><span class="service-title" data-i18n="s1.title">Social Media Content</span></span>
+            <span class="service-titles"><span class="featured-label" data-i18n="s1.label">Subscrição mensal</span><span class="service-title" data-i18n="s1.title">Conteúdo para Redes Sociais</span></span>
             <span class="plus" aria-hidden="true"></span>
           </summary>
           <div class="service-body">
-            <p data-i18n="s1.text">Fresh content for your social media, every month. We plan what fits your brand, create the videos and photos and, at the end of each month, analyse the results to refine the strategy for the next.</p>
+            <p data-i18n="s1.text">Conteúdo novo para as redes sociais, todos os meses. Planeamos o que faz sentido para a marca, criamos os vídeos e fotografias e, no fim de cada mês, analisamos os resultados para afinar a estratégia do mês seguinte.</p>
             <ul>
-              <li data-i18n="s1.li1">Monthly planning call and content calendar</li>
-              <li data-i18n="s1.li2">Video and photo production sessions</li>
-              <li data-i18n="s1.li3">Edited Reels and TikToks, with captions and colour</li>
-              <li data-i18n="s1.li4">Photos and behind-the-scenes material for stories</li>
-            <li data-i18n="s1.li5">Monthly results review and strategy adjustments</li>
+              <li data-i18n="s1.li1">Reunião mensal de planeamento e calendário de conteúdos</li>
+              <li data-i18n="s1.li2">Sessões de produção em vídeo e fotografia</li>
+              <li data-i18n="s1.li3">Reels e TikToks editados, com legendas e cor</li>
+              <li data-i18n="s1.li4">Fotografias e material de bastidores para stories</li>
+            <li data-i18n="s1.li5">Análise mensal de resultados e ajuste da estratégia</li>
             </ul>
           </div>
         </details>
 
         <!-- RESTANTES SERVIÇOS: projetos pontuais -->
-        <p class="services-group" data-i18n="services.projects">Projects</p>
+        <p class="services-group" data-i18n="services.projects">Projetos</p>
 
         <details class="service">
           <summary>
             <span class="num">02</span>
-            <span class="service-title" data-i18n="s2.title">Video Production</span>
+            <span class="service-title" data-i18n="s2.title">Produção de Vídeo</span>
             <span class="plus" aria-hidden="true"></span>
           </summary>
           <div class="service-body">
-            <p data-i18n="s2.text">From idea to final cut, a video that tells your brand’s story. Brand films, music videos and commercials with a cinematic look, made to hold attention until the very last second.</p>
+            <p data-i18n="s2.text">Da ideia à versão final, um vídeo que conta a história da marca. Filmes de marca, videoclipes e anúncios com um visual cinematográfico, pensados para prender a atenção até ao último segundo.</p>
             <ul>
-              <li data-i18n="s2.li1">Concept, script and storyboard</li>
-              <li data-i18n="s2.li2">Filming with professional gear</li>
-              <li data-i18n="s2.li3">Editing, sound and colour grading</li>
-              <li data-i18n="s2.li4">Versions for website, social media and ads</li>
+              <li data-i18n="s2.li1">Conceito, guião e storyboard</li>
+              <li data-i18n="s2.li2">Filmagem com equipamento profissional</li>
+              <li data-i18n="s2.li3">Edição, som e correção de cor</li>
+              <li data-i18n="s2.li4">Versões para site, redes sociais e anúncios</li>
             </ul>
           </div>
         </details>
@@ -184,16 +202,16 @@
         <details class="service">
           <summary>
             <span class="num">03</span>
-            <span class="service-title" data-i18n="s3.title">Photography</span>
+            <span class="service-title" data-i18n="s3.title">Fotografia</span>
             <span class="plus" aria-hidden="true"></span>
           </summary>
           <div class="service-body">
-            <p data-i18n="s3.text">Photos that show who you are and what you do, ready for your website, social media and press. Portrait, product and editorial, with natural light and a timeless edit.</p>
+            <p data-i18n="s3.text">Fotografias que mostram quem és e o que fazes, prontas para o site, as redes e a imprensa. Retrato, produto e editorial, com luz natural e uma edição intemporal.</p>
             <ul>
-              <li data-i18n="s3.li1">Portrait and personal branding</li>
-              <li data-i18n="s3.li2">Product and e-commerce</li>
-              <li data-i18n="s3.li3">Editorials and lookbooks</li>
-              <li data-i18n="s3.li4">Retouched high-resolution photos, delivered within a few days</li>
+              <li data-i18n="s3.li1">Retrato e marca pessoal</li>
+              <li data-i18n="s3.li2">Produto e e-commerce</li>
+              <li data-i18n="s3.li3">Editoriais e lookbooks</li>
+              <li data-i18n="s3.li4">Fotografias retocadas em alta resolução, entregues em poucos dias</li>
             </ul>
           </div>
         </details>
@@ -201,16 +219,16 @@
         <details class="service">
           <summary>
             <span class="num">04</span>
-            <span class="service-title" data-i18n="s4.title">Events &amp; Aftermovies</span>
+            <span class="service-title" data-i18n="s4.title">Eventos e Aftermovies</span>
             <span class="plus" aria-hidden="true"></span>
           </summary>
           <div class="service-body">
-            <p data-i18n="s4.text">Enjoy the event while we capture every moment. Photo and video coverage of parties, concerts and corporate events, with a quick teaser to share while everyone is still talking about it.</p>
+            <p data-i18n="s4.text">Aproveita o evento enquanto capturamos cada momento. Cobertura em foto e vídeo de festas, concertos e eventos de empresa, com um teaser rápido para partilhar enquanto o evento ainda está na boca de todos.</p>
             <ul>
-              <li data-i18n="s4.li1">Full photo and video coverage</li>
-              <li data-i18n="s4.li2">1–3 minute aftermovie</li>
-              <li data-i18n="s4.li3">Social media teaser within 48 hours</li>
-            <li data-i18n="s4.li4">Gallery of edited photos</li>
+              <li data-i18n="s4.li1">Cobertura completa em foto e vídeo</li>
+              <li data-i18n="s4.li2">Aftermovie de 1 a 3 minutos</li>
+              <li data-i18n="s4.li3">Teaser para as redes sociais em 48 horas</li>
+            <li data-i18n="s4.li4">Galeria de fotografias editadas</li>
             </ul>
           </div>
         </details>
@@ -222,12 +240,12 @@
             <span class="plus" aria-hidden="true"></span>
           </summary>
           <div class="service-body">
-            <p data-i18n="s5.text">A simple, fast and elegant website, built with professional photos and videos, designed to turn visitors into enquiries.</p>
+            <p data-i18n="s5.text">Um site simples, rápido e elegante, construído com fotografias e vídeos profissionais, pensado para transformar visitas em contactos.</p>
             <ul>
-              <li data-i18n="s5.li1">Portfolio or business website</li>
-              <li data-i18n="s5.li2">Built for mobile and desktop</li>
-              <li data-i18n="s5.li3">Professional photos and videos included</li>
-              <li data-i18n="s5.li4">Contact form and social media links</li>
+              <li data-i18n="s5.li1">Site de portefólio ou de empresa</li>
+              <li data-i18n="s5.li2">Adaptado a telemóvel e computador</li>
+              <li data-i18n="s5.li3">Fotografias e vídeos profissionais incluídos</li>
+              <li data-i18n="s5.li4">Formulário de contacto e ligação às redes sociais</li>
             </ul>
           </div>
         </details>
@@ -235,8 +253,8 @@
       </div>
 
       <div class="services-cta">
-        <p data-i18n="services.ctaText">Ready to start?</p>
-        <a class="button" href="#contact" data-i18n="services.cta">Let’s talk</a>
+        <p data-i18n="services.ctaText">Vamos começar?</p>
+        <a class="button" href="#contact" data-i18n="services.cta">Falar connosco</a>
       </div>
     </section>
 
@@ -247,8 +265,8 @@
       Os textos ficam como o cliente os escreveu (na língua original).
     -->
     <section class="testimonials container" id="testimonials" hidden>
-      <p class="eyebrow" data-i18n="testi.eyebrow">Testimonials</p>
-      <h2 data-i18n="testi.title">What clients say</h2>
+      <p class="eyebrow" data-i18n="testi.eyebrow">Testemunhos</p>
+      <h2 data-i18n="testi.title">O que dizem os clientes</h2>
       <div class="testimonial-list">
         <figure class="testimonial">
           <blockquote>"Texto do testemunho do cliente."</blockquote>
@@ -270,13 +288,13 @@
     -->
     <section class="about container" id="about">
       <div class="about-text">
-        <p class="eyebrow reveal" data-i18n="about.eyebrow">About me</p>
-        <h2 class="reveal" data-i18n="about.title">Hi, I’m Daniel Nunes.</h2>
-        <p class="big reveal" data-i18n="about.text1">I studied Micro and Nanotechnology Engineering, but somewhere between the lab and the lecture halls I picked up a camera and never put it down.</p>
-        <p class="reveal" data-i18n="about.text2">What started as a hobby became MovedByVisuals: a project where I bring an engineer’s eye for detail to every frame, from cars to portraits, brands and events. Based in Lisbon, available for projects in Portugal and abroad.</p>
+        <p class="eyebrow reveal" data-i18n="about.eyebrow">Sobre mim</p>
+        <h2 class="reveal" data-i18n="about.title">Olá, sou o Daniel Nunes.</h2>
+        <p class="big reveal" data-i18n="about.text1">Formei-me em Engenharia de Micro e Nanotecnologias, mas algures entre o laboratório e as aulas peguei numa câmara e nunca mais a larguei.</p>
+        <p class="reveal" data-i18n="about.text2">O que começou como hobby tornou-se a MovedByVisuals: um projeto onde levo o olhar atento ao detalhe da engenharia para cada imagem, de carros a retratos, marcas e eventos. Baseado em Lisboa, disponível para projetos em Portugal e no estrangeiro.</p>
       </div>
       <div class="about-photo reveal reveal--photo">
-        <img src="img/about-arms.webp" alt="Daniel Nunes, photographer and videographer behind MovedByVisuals" loading="lazy">
+        <img src="img/about-arms.webp" alt="Daniel Nunes, fotógrafo e videógrafo da MovedByVisuals" loading="lazy">
       </div>
     </section>
 
@@ -286,8 +304,8 @@
     <section class="contact-section" id="contact">
       <div class="contact-card">
         <div>
-          <p class="eyebrow" data-i18n="contact.eyebrow">Contact</p>
-          <h2 data-i18n="contact.title">Let’s create something meaningful together.</h2>
+          <p class="eyebrow" data-i18n="contact.eyebrow">Contacto</p>
+          <h2 data-i18n="contact.title">Vamos criar algo com significado juntos.</h2>
           <ul class="contact-list">
             <li>Email: movedbyvisuals@gmail.com</li>
             <li>
@@ -296,48 +314,48 @@
                 <span>@movedbyvisuals</span>
               </a>
             </li>
-            <li data-i18n="contact.based">Based in Lisbon, available worldwide</li>
+            <li data-i18n="contact.based">Em Lisboa, disponível em todo o mundo</li>
           </ul>
         </div>
         <div class="contact-right">
         <!-- botão para quem prefere marcar logo uma reunião -->
-        <button type="button" class="book-link" data-book-open data-i18n="book.link">Shall we book a meeting? Pick a time</button>
+        <button type="button" class="book-link" data-book-open data-i18n="book.link">Vamos marcar uma reunião? Escolhe a hora</button>
         <form id="contact-form">
-          <input type="text" name="name" placeholder="Your name" data-i18n-placeholder="form.name" required>
-          <input type="email" name="email" placeholder="Your email" data-i18n-placeholder="form.email" required>
+          <input type="text" name="name" placeholder="O teu nome" data-i18n-placeholder="form.name" required>
+          <input type="email" name="email" placeholder="O teu email" data-i18n-placeholder="form.email" required>
 
           <!-- Listas de escolha: para mudar as opções, edita as linhas <option> (e as traduções em js/lang.js) -->
           <select name="service" required>
-            <option value="" disabled selected data-i18n="form.service">What do you need?</option>
-            <option value="Social media content (monthly)" data-i18n="svc.social">Social media content (monthly subscription)</option>
-            <option value="Video production" data-i18n="svc.video">Video production</option>
-            <option value="Photography" data-i18n="svc.photo">Photography</option>
-            <option value="Event / aftermovie" data-i18n="svc.event">Event / aftermovie</option>
+            <option value="" disabled selected data-i18n="form.service">Do que precisas?</option>
+            <option value="Social media content (monthly)" data-i18n="svc.social">Conteúdo para redes sociais (subscrição mensal)</option>
+            <option value="Video production" data-i18n="svc.video">Produção de vídeo</option>
+            <option value="Photography" data-i18n="svc.photo">Fotografia</option>
+            <option value="Event / aftermovie" data-i18n="svc.event">Evento / aftermovie</option>
             <option value="Website" data-i18n="svc.web">Website</option>
-            <option value="Other" data-i18n="svc.other">Other</option>
+            <option value="Other" data-i18n="svc.other">Outro</option>
           </select>
           <div class="form-row">
             <select name="timing" required>
-              <option value="" disabled selected data-i18n="form.timing">When do you need it?</option>
-            <option value="As soon as possible" data-i18n="when.asap">As soon as possible</option>
-            <option value="Within 2 weeks" data-i18n="when.2w">Within 2 weeks</option>
-            <option value="Within a month" data-i18n="when.1m">Within a month</option>
-            <option value="In 1–3 months" data-i18n="when.3m">In 1–3 months</option>
-            <option value="Flexible / not sure yet" data-i18n="when.flex">Flexible / not sure yet</option>
+              <option value="" disabled selected data-i18n="form.timing">Para quando precisas?</option>
+            <option value="As soon as possible" data-i18n="when.asap">O mais rápido possível</option>
+            <option value="Within 2 weeks" data-i18n="when.2w">Nas próximas 2 semanas</option>
+            <option value="Within a month" data-i18n="when.1m">Dentro de um mês</option>
+            <option value="In 1–3 months" data-i18n="when.3m">Daqui a 1–3 meses</option>
+            <option value="Flexible / not sure yet" data-i18n="when.flex">Flexível / ainda não sei</option>
             </select>
             <select name="budget">
-              <option value="" selected data-i18n="form.budget">Budget (optional)</option>
-            <option value="300–600 €" data-i18n="budget.b1">€300–600</option>
-            <option value="600–1.200 €" data-i18n="budget.b2">€600–1,200</option>
-            <option value="1.200–2.500 €" data-i18n="budget.b3">€1,200–2,500</option>
-            <option value="2.500 €+" data-i18n="budget.b4">€2,500+</option>
-            <option value="Ainda não sei" data-i18n="budget.b5">Not sure yet</option>
+              <option value="" selected data-i18n="form.budget">Orçamento (opcional)</option>
+            <option value="300–600 €" data-i18n="budget.b1">300–600 €</option>
+            <option value="600–1.200 €" data-i18n="budget.b2">600–1.200 €</option>
+            <option value="1.200–2.500 €" data-i18n="budget.b3">1.200–2.500 €</option>
+            <option value="2.500 €+" data-i18n="budget.b4">2.500 €+</option>
+            <option value="Ainda não sei" data-i18n="budget.b5">Ainda não sei</option>
             </select>
           </div>
-          <textarea name="message" placeholder="Tell me about your project" data-i18n-placeholder="form.message" required></textarea>
+          <textarea name="message" placeholder="Fala-me do teu projeto" data-i18n-placeholder="form.message" required></textarea>
           <!-- campo escondido contra spam: não mexer -->
           <input type="text" name="_honey" class="honey" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <button type="submit" data-i18n="form.send">Send Inquiry</button>
+          <button type="submit" data-i18n="form.send">Enviar pedido</button>
           <p class="form-message" role="status" aria-live="polite"></p>
         </form>
         </div>
@@ -350,11 +368,11 @@
         <div class="booking" id="booking" hidden>
           <div class="booking-head">
             <div>
-              <p class="eyebrow" data-i18n="book.eyebrow">Book a meeting</p>
+              <p class="eyebrow" data-i18n="book.eyebrow">Marcar reunião</p>
               <h3 class="booking-title"></h3>
-              <p class="booking-text" data-i18n="book.text">Pick the day and time that suits you best. You'll get the confirmation and the meeting link by email.</p>
+              <p class="booking-text" data-i18n="book.text">Escolhe o dia e a hora que te dão mais jeito. Recebes a confirmação e o link da reunião por email.</p>
             </div>
-            <button type="button" class="booking-back" data-book-close data-i18n="book.back">Back to the form</button>
+            <button type="button" class="booking-back" data-book-close data-i18n="book.back">Voltar ao formulário</button>
           </div>
           <div class="booking-cal" id="booking-cal"></div>
         </div>
@@ -366,13 +384,14 @@
   <!-- ===================== RODAPÉ ===================== -->
   <footer class="site-footer container">
     <p>© <span id="year"></span> MovedByVisuals</p>
-    <p data-i18n="footer.place">Lisbon, Portugal</p>
+    <p data-i18n="footer.place">Lisboa, Portugal</p>
   </footer>
 
-  <script src="js/lang.js?v=20261124b"></script>
-  <script src="js/main.js?v=20261124b"></script>
-  <script src="js/select.js?v=20261124b"></script>
-  <script src="js/booking.js?v=20261124b"></script>
-  <script src="js/intro.js?v=20261124b"></script>
+  <script src="js/lang.js?v=20261202"></script>
+  <script src="js/main.js?v=20261202"></script>
+  <script src="js/select.js?v=20261202"></script>
+  <script src="js/booking.js?v=20261202"></script>
+  <script src="js/intro.js?v=20261202"></script>
+  <script src="js/stats.js?v=20261202"></script>
 </body>
 </html>
