@@ -6,7 +6,7 @@
     Se mudares um texto em português no index.html, muda também o inglês aqui.
 */
 const EN = {
-  "nav.work": "Work",
+  "nav.work": "Portfolio",
   "nav.services": "Services",
   "nav.about": "About",
   "nav.contact": "Contact",
@@ -62,6 +62,9 @@ const EN = {
 
   "testi.eyebrow": "Testimonials",
   "testi.title": "What clients say",
+  "testi.see": "See project",
+  "testi.cania": "Content creator",
+  "testi.soraia": "SB – Beauty & Experience",
 
   "about.eyebrow": "About me",
   "about.title": "Hi, I’m Daniel Nunes.",
@@ -113,6 +116,17 @@ const EN = {
   "form.email": "Your email",
   "form.message": "Tell me about your project",
 
+  "feat.eyebrow": "Work",
+  "feat.title": "Featured work",
+  "feat.cta": "See full portfolio",
+  "feat.cta2": "See full portfolio",
+
+  "pf.eyebrow": "Portfolio",
+  "pf.title": "Selected <em>work</em>",
+  "pf.lead": "Projects for brands, people and events. Pick a category and open a project to see more.",
+  "pf.ctaTitle": "Have a project in mind?",
+  "pf.ctaBtn": "Let’s talk",
+
   // mensagens que não aparecem no index.html (formulário e marcação)
   "form.nokey": "The form is not connected yet (missing Web3Forms key in js/main.js). Meanwhile, please email movedbyvisuals@gmail.com.",
   "book.title": "Pick a time and let's talk.",
@@ -126,6 +140,15 @@ const EN = {
 
 // Mensagens em português que não aparecem no index.html (formulário e marcação)
 const PT_EXTRA = {
+  "pf.eyebrow": "Portfólio",
+  "pf.title": "Trabalho <em>selecionado</em>",
+  "pf.lead": "Projetos para marcas, pessoas e eventos. Escolhe uma categoria e abre um projeto para ver mais.",
+  "pf.ctaTitle": "Tens um projeto em mente?",
+  "pf.ctaBtn": "Vamos falar",
+  "feat.eyebrow": "Trabalho",
+  "feat.title": "Trabalhos em destaque",
+  "feat.cta": "Ver portfólio completo",
+  "feat.cta2": "Ver portfólio completo",
   "contact.phone": "Telefone",
   "form.sending": "A enviar…",
   "form.success": "Obrigado! Respondo-te em breve.",

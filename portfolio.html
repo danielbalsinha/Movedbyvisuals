@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfólio | MovedByVisuals</title>
+  <meta name="description" content="Portfólio da MovedByVisuals: marcas e redes sociais, automóvel, retratos e eventos. Vídeo e fotografia em Lisboa.">
+  <link rel="icon" type="image/png" href="img/favicon.png">
+
+  <!-- pré-visualização quando o link é partilhado (WhatsApp, Instagram, LinkedIn...) -->
+  <link rel="canonical" href="https://www.movedbyvisuals.com/portfolio.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MovedByVisuals">
+  <meta property="og:title" content="Portfólio | MovedByVisuals">
+  <meta property="og:description" content="Criamos histórias que movem pessoas. Vídeo, fotografia e conteúdo para redes sociais para marcas, artistas e eventos.">
+  <meta property="og:url" content="https://www.movedbyvisuals.com/portfolio.html">
+  <meta property="og:image" content="https://www.movedbyvisuals.com/img/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="pt_PT">
+  <meta property="og:locale:alternate" content="en_GB">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/design.css?v=20261221c">
+  <link rel="stylesheet" href="css/style.css?v=20261221c">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body class="pf-page">
+
+  <!-- ===================== CABEÇALHO ===================== -->
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="MovedByVisuals">
+      <img src="img/logo-m.png" alt="MovedByVisuals">
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="portfolio.html" aria-current="page" data-i18n="nav.work">Portfólio</a>
+      <a href="index.html#services" data-i18n="nav.services">Serviços</a>
+      <a href="index.html#about" data-i18n="nav.about">Sobre</a>
+      <a href="index.html#contact" data-i18n="nav.contact">Contacto</a>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" data-lang="pt">PT</button>
+        <button type="button" data-lang="en">EN</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ===================== PORTFÓLIO =====================
+      Os projetos estão em js/portfolio-data.js e as fotos em img/portfolio/<projeto>/.
+    -->
+    <section class="pf-intro container">
+      <p class="eyebrow" data-i18n="pf.eyebrow">Portfólio</p>
+      <h1 data-i18n-html="pf.title">Trabalho <em>selecionado</em></h1>
+      <p class="pf-lead" data-i18n="pf.lead">Projetos para marcas, pessoas e eventos. Escolhe uma categoria e abre um projeto para ver mais.</p>
+      <div class="pf-filters" data-pf-filters></div>
+    </section>
+
+    <section class="pf-grid-section container">
+      <div class="pf-grid" data-pf-grid></div>
+    </section>
+
+    <section class="pf-cta container">
+      <h2 data-i18n="pf.ctaTitle">Tens um projeto em mente?</h2>
+      <a class="button" href="index.html#contact" data-i18n="pf.ctaBtn">Vamos falar</a>
+    </section>
+  </main>
+
+  <!-- ficha do projeto (abre por cima da página) -->
+  <dialog class="pf-modal" data-pf-modal aria-labelledby="pf-modal-title">
+    <button type="button" class="pf-close" aria-label="Fechar">&times;</button>
+    <div class="pf-modal-body"></div>
+  </dialog>
+
+  <!-- fotos em grande -->
+  <dialog class="pf-lightbox" data-pf-lightbox aria-label="Foto">
+    <img alt="">
+    <button type="button" class="pf-lb-close" aria-label="Fechar">&times;</button>
+    <button type="button" class="pf-lb-prev" aria-label="Anterior">&#8249;</button>
+    <button type="button" class="pf-lb-next" aria-label="Seguinte">&#8250;</button>
+  </dialog>
+
+  <footer class="site-footer container">
+    <p>© <span id="year"></span> MovedByVisuals</p>
+    <p data-i18n="footer.place">Lisboa, Portugal</p>
+  </footer>
+
+  <script src="js/lang.js?v=20261221c"></script>
+  <script src="js/main.js?v=20261221c"></script>
+  <script src="js/portfolio-data.js?v=20261221c"></script>
+  <script src="js/portfolio.js?v=20261221c"></script>
+  <script src="js/stats.js?v=20261221c"></script>
+</body>
+</html>

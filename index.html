@@ -25,15 +25,19 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="css/design.css?v=20261202">
-  <link rel="stylesheet" href="css/style.css?v=20261202">
+  <link rel="stylesheet" href="css/design.css?v=20261221c">
+  <link rel="stylesheet" href="css/style.css?v=20261221c">
   <!-- ?v=... nos ficheiros CSS/JS: quando mudares algum destes ficheiros, aumenta o número (ex: a data de hoje) para os browsers irem buscar a versão nova -->
   <!-- esconde o início até a animação de entrada arrancar (evita um "piscar") -->
   <script>
     // o site abre sempre no início (o telemóvel às vezes reabria na última posição ou num link como #about)
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-    if (location.hash) history.replaceState(null, '', location.pathname + location.search);
-    window.addEventListener('load', function () { window.scrollTo(0, 0); });
+    var keepHash = location.hash && /portfolio\.html/.test(document.referrer); // vindo do portfólio (ex: "Vamos falar") vai direto à secção
+    if (location.hash && !keepHash) history.replaceState(null, '', location.pathname + location.search);
+    window.addEventListener('load', function () {
+      if (keepHash) { var el = document.querySelector(location.hash); if (el) el.scrollIntoView(); }
+      else window.scrollTo(0, 0);
+    });
     document.documentElement.classList.add('intro', 'js');
     setTimeout(function () {
       document.documentElement.classList.remove('intro');
@@ -58,7 +62,7 @@
       <img src="img/logo-m.png" alt="MovedByVisuals">
     </a>
     <nav class="site-nav" aria-label="Main">
-      <a href="#work" data-i18n="nav.work">Trabalho</a>
+      <a href="portfolio.html" data-i18n="nav.work">Portfólio</a>
       <a href="#services" data-i18n="nav.services">Serviços</a>
       <a href="#about" data-i18n="nav.about">Sobre</a>
       <a href="#contact" data-i18n="nav.contact">Contacto</a>
@@ -128,7 +132,7 @@
           <img src="img/slideshow/14.webp" alt="Luzes de palco num concerto">
           <img src="img/slideshow/08.webp" alt="DJ a atuar num evento">
           <img src="img/slideshow/10.webp" alt="Retrato na praia com mala de macramé">
-          <img src="img/slideshow/15.webp" alt="Detalhe de alianças de casamento">
+          <img src="img/slideshow/15.webp?v=3" alt="Surfista a entrar no mar ao fim do dia">
         </div>
         <div class="slideshow-group" aria-hidden="true">
           <img src="img/slideshow/01.webp" alt="">
@@ -145,7 +149,7 @@
           <img src="img/slideshow/14.webp" alt="">
           <img src="img/slideshow/08.webp" alt="">
           <img src="img/slideshow/10.webp" alt="">
-          <img src="img/slideshow/15.webp" alt="">
+          <img src="img/slideshow/15.webp?v=3" alt="">
         </div>
       </div>
     </section>
@@ -258,31 +262,6 @@
       </div>
     </section>
 
-    <!-- ===================== TESTEMUNHOS =====================
-      Esta secção está ESCONDIDA até teres testemunhos reais.
-      Para a mostrar: apaga a palavra "hidden" na linha <section ... hidden> abaixo.
-      Para cada cliente: copia um bloco <figure> ... </figure> e troca o texto, o nome e o projeto.
-      Os textos ficam como o cliente os escreveu (na língua original).
-    -->
-    <section class="testimonials container" id="testimonials" hidden>
-      <p class="eyebrow" data-i18n="testi.eyebrow">Testemunhos</p>
-      <h2 data-i18n="testi.title">O que dizem os clientes</h2>
-      <div class="testimonial-list">
-        <figure class="testimonial">
-          <blockquote>"Texto do testemunho do cliente."</blockquote>
-          <figcaption><strong>Nome do cliente</strong><span>Empresa · Tipo de projeto</span></figcaption>
-        </figure>
-        <figure class="testimonial">
-          <blockquote>"Texto do testemunho do cliente."</blockquote>
-          <figcaption><strong>Nome do cliente</strong><span>Empresa · Tipo de projeto</span></figcaption>
-        </figure>
-        <figure class="testimonial">
-          <blockquote>"Texto do testemunho do cliente."</blockquote>
-          <figcaption><strong>Nome do cliente</strong><span>Empresa · Tipo de projeto</span></figcaption>
-        </figure>
-      </div>
-    </section>
-
     <!-- ===================== SOBRE =====================
       A foto está em img/about-arms.webp
     -->
@@ -295,6 +274,34 @@
       </div>
       <div class="about-photo reveal reveal--photo">
         <img src="img/about-arms.webp" alt="Daniel Nunes, fotógrafo e videógrafo da MovedByVisuals" loading="lazy">
+      </div>
+    </section>
+
+    <!-- ===================== TESTEMUNHOS =====================
+      Para acrescentar um cliente: copia um bloco <figure> ... </figure> e troca o texto, a foto, o nome e o link do projeto.
+      Fotos pequenas (quadradas) em img/testemunhos/. Sem foto: usa <span class="testimonial-avatar">XX</span> com as iniciais.
+      Os textos ficam como o cliente os escreveu.
+    -->
+    <section class="testimonials container" id="testimonials">
+      <p class="eyebrow reveal" data-i18n="testi.eyebrow">Testemunhos</p>
+      <h2 class="reveal" data-i18n="testi.title">O que dizem os clientes</h2>
+      <div class="testimonial-list">
+        <figure class="testimonial reveal">
+          <blockquote>Adorei a experiência, comunicação e ideias muito boas! E mais importante houve “à vontade” o tempo todo.</blockquote>
+          <figcaption>
+            <img class="testimonial-avatar" src="img/testemunhos/cania.webp?v=3" alt="Cânia Buliga" width="56" height="56" loading="lazy">
+            <span class="testimonial-who"><strong>Cânia Buliga</strong><span data-i18n="testi.cania">Criadora de conteúdo</span></span>
+            <a class="testimonial-link" href="portfolio.html#cania-buliga" data-i18n="testi.see">Ver projeto</a>
+          </figcaption>
+        </figure>
+        <figure class="testimonial reveal">
+          <blockquote>Deu tudo na entrega a que se propôs fazer 🥰</blockquote>
+          <figcaption>
+            <img class="testimonial-avatar" src="img/testemunhos/sb.webp?v=3" alt="Logótipo SB – Beauty &amp; Experience" width="56" height="56" loading="lazy">
+            <span class="testimonial-who"><strong>Soraia Balsinha</strong><span data-i18n="testi.soraia">SB – Beauty &amp; Experience</span></span>
+            <a class="testimonial-link" href="portfolio.html#sbeauty" data-i18n="testi.see">Ver projeto</a>
+          </figcaption>
+        </figure>
       </div>
     </section>
 
@@ -387,11 +394,11 @@
     <p data-i18n="footer.place">Lisboa, Portugal</p>
   </footer>
 
-  <script src="js/lang.js?v=20261202"></script>
-  <script src="js/main.js?v=20261202"></script>
-  <script src="js/select.js?v=20261202"></script>
-  <script src="js/booking.js?v=20261202"></script>
-  <script src="js/intro.js?v=20261202"></script>
-  <script src="js/stats.js?v=20261202"></script>
+  <script src="js/lang.js?v=20261221c"></script>
+  <script src="js/main.js?v=20261221c"></script>
+  <script src="js/select.js?v=20261221c"></script>
+  <script src="js/booking.js?v=20261221c"></script>
+  <script src="js/intro.js?v=20261221c"></script>
+  <script src="js/stats.js?v=20261221c"></script>
 </body>
 </html>
