@@ -212,6 +212,12 @@ updateSelects();
 */
 const revealItems = document.querySelectorAll('.reveal');
 revealItems.forEach((el, i) => {
+  // Testemunhos: atraso mais curto, contado só dentro da secção
+  if (el.closest('.testimonials')) {
+    const j = [...el.closest('.testimonials').querySelectorAll('.reveal')].indexOf(el);
+    el.style.transitionDelay = `${0.05 + j * 0.08}s`;
+    return;
+  }
   el.style.transitionDelay = el.classList.contains('reveal--photo') ? '0.15s' : `${0.1 + i * 0.12}s`;
 });
 const revealObserver = new IntersectionObserver((entries) => {
